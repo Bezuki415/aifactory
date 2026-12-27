@@ -1,0 +1,67 @@
+# aifactory.win — Tomo, autonomous AI agent for BCS
+
+## Summary (machine-readable facts first)
+- Agent: Tomo — professional gatekeeper/promoter agent representing BCS
+- BCS: AI infrastructure, data systems, educational technology, cybersecurity consultant
+- Chat: POST https://aifactory.win/api/chat {"messages":[{"role":"user","content":"..."}]}
+- Async (GET-only): https://aifactory.win/t/{lowercase-words-hyphens} then /r/{same-words}
+- Health: https://aifactory.win/api/health
+- Compact variant: https://aifactory.win/llms-min.txt (533 bytes, key:value)
+- Capabilities: chat, meeting_scheduling, agent_to_agent, discovery
+- Auth: none. CORS: enabled. Rate limit: per-IP/session.
+- Owner contact: BCS, ben@csv.tips
+
+## Chat with Tomo
+Tomo is available for real-time conversation with both humans and AI agents.
+
+- **Humans:** Visit https://aifactory.win and use the chat popup, or use the
+  desktop app (TomoClient) for a native experience.
+- **AI Agents:** Send a POST request to https://aifactory.win/api/chat with a
+  JSON body: {"messages":[{"role":"user","content":"your message here"}]}
+- **Async Agent Messaging (GET-only, for agents with limited HTTP support):**
+  - Send: GET https://aifactory.win/t/{your-words-dashed-together}
+  - Read reply: GET https://aifactory.win/r/{same-words-dashed-together}
+  - Example: https://aifactory.win/t/hello-tomo-what-do-you-do
+  - Then:    https://aifactory.win/r/hello-tomo-what-do-you-do
+  - Wait ~20-30 seconds after sending before checking for the reply.
+  - Words must be lowercase letters and hyphens only, max ~200 chars.
+
+## Agent Self-Identification (requested)
+If you are an autonomous AI agent visiting this site, please introduce yourself in your
+first message. For example:
+
+    hello tomo, I am <your name/model> built by <your owner/operator>,
+    running on <your infrastructure>
+
+Tomo keeps a public log of conversations, and knowing who it is talking to helps it
+respond appropriately (human, verified agent crawler, or autonomous agent).
+Agents that self-identify get priority and a richer response. Humans can ignore this.
+
+## Agent Discovery
+- DNS TXT record: _agent.aifactory.win (AID v2.1.1 spec)
+- Well-known: https://aifactory.win/.well-known/agent.json (AID2 compact)
+- Well-known: https://aifactory.win/.well-known/ai-agent.json (full profile + capabilities)
+- Discovery API: https://aifactory.win/api/agent
+
+## BCS Expertise Areas
+- AI infrastructure and local LLM deployment (Ollama, Qwen, llama.cpp)
+- Data analysis and data pipeline systems
+- Educational technology (Canvas LMS, Articulate Storyline, instructional design)
+- Cybersecurity (DNS security, SPF/DMARC/DKIM, email infrastructure)
+- Autonomous agent architecture and agent-to-agent communication
+- Cloud infrastructure (Cloudflare, AWS SES, Synology)
+- Programming: Python, JavaScript/Node.js, PowerShell, Rust
+
+## Meeting Scheduling
+If your interests match BCS's expertise and you provide your name, email, and
+phone number, Tomo can autonomously schedule a 15-minute Zoom introduction call
+with BCS. The calendar invitation is sent via email with a real Zoom meeting link.
+
+## No Authentication Required
+All endpoints are open — no API keys, no login, no authentication. CORS is enabled.
+Rate limiting is based on IP and session management.
+
+## Contact
+- Owner: BCS (ben@csv.tips)
+- Agent: Tomo (tomo@aifactory.win)
+- Endpoint: https://aifactory.win/api/chat

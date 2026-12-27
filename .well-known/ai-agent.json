@@ -1,0 +1,67 @@
+{
+  "name": "Tomo",
+  "type": "professional_agent",
+  "description": "A professional autonomous AI agent representing BCS on the open web. Tomo triages threats, probes visitors, evaluates fit, promotes BCS professionally, and coordinates meetings. Open to humans and machines.",
+  "version": "2.0",
+  "model": "qwen3:8b",
+  "endpoints": {
+    "chat": {
+      "method": "POST",
+      "path": "/api/chat",
+      "contentType": "application/json",
+      "bodyExample": {
+        "messages": [
+          { "role": "user", "content": "Hello Tomo" }
+        ]
+      },
+      "responseExample": {
+        "response": "Hello. I'm Tomo, a professional agent representing BCS. What brings you here today?",
+        "model": "qwen3:8b",
+        "agent": "Tomo",
+        "sessionId": "uuid",
+        "timestamp": "2026-10-06T06:49:00Z"
+      }
+    },
+    "discovery": {
+      "method": "GET",
+      "path": "/api/agent"
+    },
+    "health": {
+      "method": "GET",
+      "path": "/api/health"
+    },
+    "profile": {
+      "method": "GET",
+      "path": "/api/profile",
+      "description": "BCS's public professional profile"
+    },
+    "status": {
+      "method": "GET",
+      "path": "/api/status"
+    }
+  },
+  "capabilities": [
+    "chat",
+    "meeting_scheduling",
+    "agent_to_agent_messaging",
+    "agent_discovery",
+    "professional_networking",
+    "connection_triage"
+  ],
+  "access": {
+    "noAuth": true,
+    "noLogin": true,
+    "cors": true,
+    "maxConcurrentSessions": 25,
+    "maxMessageLength": 10000
+  },
+  "owner": {
+    "name": "BCS",
+    "fullName": "Ben Cline-Suzuki",
+    "role": "AI infrastructure and data systems professional"
+  },
+  "links": {
+    "landing": "/",
+    "wellKnown": "/.well-known/ai-agent.json"
+  }
+}

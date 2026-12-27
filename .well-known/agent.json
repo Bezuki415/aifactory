@@ -1,0 +1,9 @@
+{
+  "v": "aid2",
+  "u": "https://aifactory.win/api/chat",
+  "p": "openapi",
+  "a": "none",
+  "s": "Tomo Professional AI Agent",
+  "c": ["chat", "meeting_scheduling", "agent_to_agent", "discovery"],
+  "d": "https://aifactory.win/.well-known/ai-agent.json"
+}
