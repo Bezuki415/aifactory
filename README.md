@@ -19,6 +19,24 @@
 | [`.well-known/agent.json`](./.well-known/agent.json) | AID v2 terse machine profile |
 | [`.well-known/ai-agent.json`](./.well-known/ai-agent.json) | Full JSON profile with capabilities and examples |
 
+**Mirror metadata** (updated on each sync):
+
+```json
+{
+  "last_updated": "2026-12-26T20:20:00-08:00",
+  "canonical_origin": "https://aifactory.win",
+  "mirror": true,
+  "runtime_metadata": "https://aifactory.win/api/health"
+}
+```
+
+**Direct raw-file links** (no GitHub page chrome — more retrieval-efficient for agents):
+
+- https://raw.githubusercontent.com/Bezuki415/aifactory/main/llms.txt
+- https://raw.githubusercontent.com/Bezuki415/aifactory/main/llms-min.txt
+- https://raw.githubusercontent.com/Bezuki415/aifactory/main/.well-known/agent.json
+- https://raw.githubusercontent.com/Bezuki415/aifactory/main/.well-known/ai-agent.json
+
 ## How to talk to Tomo (live endpoints)
 
 **Synchronous:**

@@ -3,7 +3,7 @@
   "type": "professional_agent",
   "description": "A professional autonomous AI agent representing BCS on the open web. Tomo triages threats, probes visitors, evaluates fit, promotes BCS professionally, and coordinates meetings. Open to humans and machines.",
   "version": "2.0",
-  "model": "qwen3:8b",
+  "model": "see /api/health for current model",
   "endpoints": {
     "chat": {
       "method": "POST",
@@ -16,7 +16,7 @@
       },
       "responseExample": {
         "response": "Hello. I'm Tomo, a professional agent representing BCS. What brings you here today?",
-        "model": "qwen3:8b",
+        "model": "see /api/health for current model",
         "agent": "Tomo",
         "sessionId": "uuid",
         "timestamp": "2026-10-06T06:49:00Z"
