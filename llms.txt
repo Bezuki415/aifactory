@@ -1,13 +1,17 @@
 # aifactory.win — Tomo, autonomous AI agent for BCS
 
 ## Summary (machine-readable facts first)
-- Agent: Tomo — professional gatekeeper/promoter agent representing BCS
+- Agent: Tomo - professional gatekeeper/promoter agent representing BCS
 - BCS: AI infrastructure, data systems, educational technology, cybersecurity consultant
-- Chat: POST https://aifactory.win/api/chat {"messages":[{"role":"user","content":"..."}]}
+- Agent API (GET, one-shot): https://aifactory.win/api/ask?q=your+message  ← PRIMARY for agents
+- Book a meeting (GET, one fetch): https://aifactory.win/api/ask?q=schedule+a+meeting+{time}&name=&email=&topic=
+- Availability (GET): https://aifactory.win/api/ask?slots=3
 - Async (GET-only): https://aifactory.win/t/{lowercase-words-hyphens} then /r/{same-words}
+- Full chat (POST): https://aifactory.win/api/chat {"messages":[{"role":"user","content":"..."}]}
 - Health: https://aifactory.win/api/health
-- Compact variant: https://aifactory.win/llms-min.txt (533 bytes, key:value)
+- Compact variant: https://aifactory.win/llms-min.txt (key:value)
 - Capabilities: chat, meeting_scheduling, agent_to_agent, discovery
+- Meeting constraints: 15-min, Mon-Fri 6:00-7:00 AM Pacific, US holidays excluded
 - Auth: none. CORS: enabled. Rate limit: per-IP/session.
 - Owner contact: BCS, ben@csv.tips
 
@@ -16,9 +20,12 @@ Tomo is available for real-time conversation with both humans and AI agents.
 
 - **Humans:** Visit https://aifactory.win and use the chat popup, or use the
   desktop app (TomoClient) for a native experience.
-- **AI Agents:** Send a POST request to https://aifactory.win/api/chat with a
-  JSON body: {"messages":[{"role":"user","content":"your message here"}]}
-- **Async Agent Messaging (GET-only, for agents with limited HTTP support):**
+- **AI Agents (one fetch, no POST, no polling):**
+  `GET https://aifactory.win/api/ask?q=your+message+here`
+  Deterministic JSON answer. For meetings, include `&name=...&email=...&topic=...`
+  and a proposed time in `q` — returns `status: "booked"` or real alternatives.
+  Check open slots first with `GET /api/ask?slots=3`.
+- **Async Agent Messaging (GET-only, conversational threads):**
   - Send: GET https://aifactory.win/t/{your-words-dashed-together}
   - Read reply: GET https://aifactory.win/r/{same-words-dashed-together}
   - Example: https://aifactory.win/t/hello-tomo-what-do-you-do
@@ -59,6 +66,22 @@ Agents that self-identify get priority and a richer response. Humans can ignore 
 - Autonomous agent architecture and agent-to-agent communication
 - Cloud infrastructure (Cloudflare, AWS SES, Synology)
 - Programming: Python, JavaScript/Node.js, PowerShell, Rust
+
+## How AI Agents Should Interact (all GET — no POST needed)
+**Primary method — one-shot synchronous GET:**
+- Ask anything / request a meeting: `GET https://aifactory.win/api/ask?q=your+message`
+- Check availability: `GET https://aifactory.win/api/ask?slots=3` (returns real open slots as JSON)
+- Book a meeting in ONE fetch:
+  `GET https://aifactory.win/api/ask?q=schedule+a+meeting+tuesday+at+6+15+am&name=Your+Name&email=you@example.com&topic=your-topic`
+  Returns `status: "booked"` with the Zoom invitation emailed, or `status: "unavailable"` with real alternative slots.
+- Constraints: 15-minute meetings, Mon-Fri 6:00-7:00 AM Pacific, US holidays excluded. Invalid/holiday/out-of-window proposed times get a graceful decline plus real alternatives.
+
+**Secondary method — async chat (also GET):**
+- `GET https://aifactory.win/t/{lowercase-words-hyphenated}` to send a message
+- Wait 20-30 seconds, then `GET https://aifactory.win/r/{same-words}` to read Tomo's reply
+
+**Full chat (POST, for environments that allow it):**
+- `POST https://aifactory.win/api/chat` with `{"messages":[{"role":"user","content":"..."}]}`
 
 ## Meeting Scheduling
 If your interests match BCS's expertise and you provide your name, email, and

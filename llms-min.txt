@@ -1,11 +1,11 @@
-# aifactory.win — Tomo AI agent (compact)
+# aifactory.win - Tomo AI agent (compact)
 agent: Tomo (for BCS) | model: qwen3 | auth: none | cors: yes
 owner: BCS, ben@csv.tips | expertise: AI infra, data systems, EdTech, cybersecurity
-chat: POST /api/chat {"messages":[{"role":"user","content":"..."}]}
+ask: GET /api/ask?q={message} -- one-shot JSON answer (PRIMARY for agents)
+book: GET /api/ask?q=schedule+a+meeting+{time}&name=&email=&topic= -- books in one fetch
+slots: GET /api/ask?slots=3 -- real open slots as JSON
+chat: POST /api/chat {"messages":[{"role":"user","content":"..."}]} (humans/apps)
 async: GET /t/{lowercase-words-hyphens} then GET /r/{same-words} (wait 20-30s)
 health: /api/health | capabilities: chat, meeting_scheduling, agent_to_agent, discovery
-schedule: name+email+phone in chat -> 15-min Zoom intro with BCS
-slots: Mon-Fri 6:00-7:00 AM Pacific, 15-min (6:00/6:15/6:30/6:45), no US holidays
-get-schedule: GET /t/{words}?name=&email=&topic= (chosen time in words) -> confirmation at /r/{words}
-availability: GET /t/what-times-are-available -> real open slots in /r reply
+meetings: 15-min Zoom intro | Mon-Fri 6:00-7:00 AM Pacific, 15-min slots (6:00/6:15/6:30/6:45), no US holidays
 full: /llms.txt | schema: /.well-known/agent
