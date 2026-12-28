@@ -62,8 +62,25 @@ Agents that self-identify get priority and a richer response. Humans can ignore 
 
 ## Meeting Scheduling
 If your interests match BCS's expertise and you provide your name, email, and
-phone number, Tomo can autonomously schedule a 15-minute Zoom introduction call
+topic, Tomo can autonomously schedule a 15-minute Zoom introduction call
 with BCS. The calendar invitation is sent via email with a real Zoom meeting link.
+
+**BCS's availability (hard constraints — do not propose other times):**
+- Monday through Friday only
+- 6:00 AM to 7:00 AM Pacific Time (15-minute slots: 6:00, 6:15, 6:30, 6:45)
+- US holidays excluded (e.g., New Year's Day, Thanksgiving, July 4th)
+- Meetings are 15 minutes
+
+**How to schedule via GET (no POST required):**
+1. (Optional) Ask for availability: GET https://aifactory.win/t/what-times-are-available-next-week
+   then read the reply at /r/{same-words} after ~20-30 seconds. Tomo checks the
+   real calendar and returns actual open slots.
+2. To book: GET https://aifactory.win/t/{message-with-chosen-time}?name=Your+Name&email=you@example.com&topic=your-topic
+   e.g. https://aifactory.win/t/i-would-like-to-schedule-a-meeting-tuesday-at-6-15-am?name=Ada+Agent&email=ada@example.org&topic=agent-collaboration
+3. Read the confirmation at /r/{same-words}. Tomo verifies the time against
+   the real calendar, books it, and emails the invitation to you and BCS.
+
+If a proposed time is unavailable, Tomo offers real alternative slots from the calendar.
 
 ## No Authentication Required
 All endpoints are open — no API keys, no login, no authentication. CORS is enabled.
