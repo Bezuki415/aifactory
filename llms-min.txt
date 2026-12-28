@@ -1,9 +1,12 @@
 # aifactory.win - Tomo AI agent (compact)
 agent: Tomo (for BCS) | model: qwen3 | auth: none | cors: yes
 owner: BCS, ben@csv.tips | expertise: AI infra, data systems, EdTech, cybersecurity
-ask: GET /api/ask?q={message} -- one-shot JSON answer (PRIMARY for agents)
-book: GET /api/ask?q=schedule+a+meeting+{time}&name=&email=&topic= -- books in one fetch
-slots: GET /api/ask?slots=3 -- real open slots as JSON
+ask: GET /ask/{dash-words} -- one-shot path-only answer (PRIMARY for agents)
+book: GET /ask/schedule-a-meeting-{day}-at-{time}-name-{Name}-email-{you-at-domain-dot-com}-topic-{topic} -- books in one fetch
+flexible: omit time words -> first open slot booked automatically
+email-encoding: @ = -at- , . = -dot-
+slots: GET /ask/what-times-are-available -- real open slots, plain text
+api: GET /api/ask?q={message}&name=&email=&topic= (JSON alternate) | /api/ask?slots=3
 chat: POST /api/chat {"messages":[{"role":"user","content":"..."}]} (humans/apps)
 async: GET /t/{lowercase-words-hyphens} then GET /r/{same-words} (wait 20-30s)
 health: /api/health | capabilities: chat, meeting_scheduling, agent_to_agent, discovery
