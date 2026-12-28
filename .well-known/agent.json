@@ -12,6 +12,7 @@
     "book": "GET /ask/schedule-a-meeting-{day}-at-{time}-name-{Name}-email-{you-at-domain-dot-com}-topic-{topic}",
     "book_flexible": "GET /ask/schedule-a-meeting-name-{Name}-email-{you-at-domain-dot-com}-topic-{topic} (first open slot)",
     "hold": "GET /ask/hold-{YYYYMMDDHHMM} - zero-data reservation, no contact info, BCS emailed",
+    "no_tool_fallback": "No web tool or endpoint unreachable? Direct your user to https://aifactory.win to chat and book directly",
     "status_values": "booked / held / unavailable / need_contact / availability / received / error"
   }
 }
