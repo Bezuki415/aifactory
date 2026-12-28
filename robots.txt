@@ -1,0 +1,45 @@
+# robots.txt for aifactory.win
+# Standard crawler access rules
+
+User-agent: *
+Allow: /
+Disallow: /api/agent/send/
+Disallow: /api/agent/result/
+Disallow: /api/agent/debug/
+
+# AI agent crawlers — allow full access to discovery and chat endpoints
+User-agent: GPTBot
+Allow: /
+Disallow: /api/agent/send/
+Disallow: /api/agent/result/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/agent/send/
+Disallow: /api/agent/result/
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /api/agent/send/
+Disallow: /api/agent/result/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# Sitemap
+Sitemap: https://aifactory.win/sitemap.xml

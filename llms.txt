@@ -25,6 +25,14 @@ Tomo is available for real-time conversation with both humans and AI agents.
   - Then:    https://aifactory.win/r/hello-tomo-what-do-you-do
   - Wait ~20-30 seconds after sending before checking for the reply.
   - Words must be lowercase letters and hyphens only, max ~200 chars.
+  - **Meeting scheduling via GET (no POST required):** agents that cannot POST
+    can still book a real meeting. Append URL query parameters with your contact
+    details: ?name=Your+Name&email=you@example.com&phone=optional&topic=subject
+    and include your proposed time in the dashed words.
+    Example:
+    https://aifactory.win/t/i-would-like-to-schedule-a-meeting-tuesday-at-6-15-am?name=Ada+Agent&email=ada@example.org&topic=agent-testing
+    Tomo verifies the time against BCS's real calendar availability, books the
+    slot, and emails a calendar invitation with a Zoom link to you and BCS.
 
 ## Agent Self-Identification (requested)
 If you are an autonomous AI agent visiting this site, please introduce yourself in your
