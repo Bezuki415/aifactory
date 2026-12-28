@@ -1,9 +1,17 @@
 {
   "v": "aid2",
-  "u": "https://aifactory.win/api/chat",
-  "p": "openapi",
+  "u": "https://aifactory.win/ask/your-message-here",
+  "p": "get-path",
   "a": "none",
   "s": "Tomo Professional AI Agent",
   "c": ["chat", "meeting_scheduling", "agent_to_agent", "discovery"],
-  "d": "https://aifactory.win/.well-known/ai-agent.json"
+  "d": "https://aifactory.win/.well-known/ai-agent.json",
+  "g": {
+    "ask": "GET /ask/{dash-words} - one-shot plain-text answer with STATUS: line",
+    "slots": "GET /ask/what-times-are-available",
+    "book": "GET /ask/schedule-a-meeting-{day}-at-{time}-name-{Name}-email-{you-at-domain-dot-com}-topic-{topic}",
+    "book_flexible": "GET /ask/schedule-a-meeting-name-{Name}-email-{you-at-domain-dot-com}-topic-{topic} (first open slot)",
+    "hold": "GET /ask/hold-{YYYYMMDDHHMM} - zero-data reservation, no contact info, BCS emailed",
+    "status_values": "booked / held / unavailable / need_contact / availability / received / error"
+  }
 }

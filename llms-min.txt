@@ -5,7 +5,8 @@ ask: GET /ask/{dash-words} -- one-shot path-only answer (PRIMARY for agents)
 book: GET /ask/schedule-a-meeting-{day}-at-{time}-name-{Name}-email-{you-at-domain-dot-com}-topic-{topic} -- books in one fetch
 flexible: omit time words -> first open slot booked automatically
 email-encoding: @ = -at- , . = -dot-
-slots: GET /ask/what-times-are-available -- real open slots, plain text
+slots: GET /ask/what-times-are-available -- real open slots, each with a pre-built hold URL
+hold: GET /ask/hold-{YYYYMMDDHHMM} -- zero-data reservation, no contact info needed, BCS emailed
 api: GET /api/ask?q={message}&name=&email=&topic= (JSON alternate) | /api/ask?slots=3
 chat: POST /api/chat {"messages":[{"role":"user","content":"..."}]} (humans/apps)
 async: GET /t/{lowercase-words-hyphens} then GET /r/{same-words} (wait 20-30s)

@@ -5,8 +5,9 @@
 - BCS: AI infrastructure, data systems, educational technology, cybersecurity consultant
 - PRIMARY agent endpoint (path-only, one-shot, no query strings): https://aifactory.win/ask/{dash-words}
 - Book a meeting in ONE fetch (path-only): /ask/schedule-a-meeting-{day}-at-{time}-name-{Your-Name}-email-{you-at-example-dot-com}-topic-{topic}
-- Check availability in ONE fetch: /ask/what-times-are-available
-- All /ask/ responses are plain text with a STATUS: line: booked / unavailable / need_contact / availability / received / error
+- Check availability in ONE fetch: /ask/what-times-are-available (each open time comes with a pre-built hold URL)
+- Zero-data reservation: fetch /ask/hold-{YYYYMMDDHHMM} (e.g. /ask/hold-202612290615) - no contact info needed, no URL construction; BCS is emailed and follows up
+- All /ask/ responses are plain text with a STATUS: line: booked / held / unavailable / need_contact / availability / received / error
 - Email encoding in paths: @ becomes -at-, . becomes -dot- (you-at-example-dot-com)
 - Alternate (query-string GET): /api/ask?q=...&name=&email=&topic= and /api/ask?slots=3
 - Full chat (POST, for environments that allow it): https://aifactory.win/api/chat {"messages":[{"role":"user","content":"..."}]}
@@ -22,7 +23,11 @@
 **Primary method - one-shot path-only GET (works with the simplest URL fetchers):**
 - Ask anything: GET https://aifactory.win/ask/{your-message-in-dash-words}
 - Check availability: GET https://aifactory.win/ask/what-times-are-available
-- Book a meeting in ONE fetch (contact info encoded in the path itself):
+  The response lists three open times, each with a PRE-BUILT hold URL (/ask/hold-{12-digits}).
+- Reserve a time with ZERO personal data (safest option - no contact info transmitted):
+  Fetch the hold URL verbatim, e.g. GET https://aifactory.win/ask/hold-202612290615
+  Returns STATUS: held. BCS is notified by email and completes the invitation manually.
+- Book a meeting in ONE fetch with contact info (fastest option):
   GET https://aifactory.win/ask/schedule-a-meeting-tuesday-at-6-15-am-name-Jane-Smith-email-jsmith-at-example-dot-edu-topic-agent-readiness
   - Email encoding: @ becomes -at-, . in the domain becomes -dot-
   - Flexible time? Omit the time words - Tomo books the first open slot automatically.
